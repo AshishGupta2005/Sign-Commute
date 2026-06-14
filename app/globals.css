@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties ───────────────────────────────────────────────── */
+
+:root {
+  --color-brand: #0ea5e9;
+  --color-accent: #f97316;
+  --color-surface-bg: #020617;
+  --scrollbar-thumb: #1e293b;
+  --scrollbar-track: transparent;
+}
+
+/* ─── Base Styles ─────────────────────────────────────────────────────────── */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  /* System font stack — Google Fonts loaded on Vercel via next/font, falls back here */
+  :root {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, "Cascadia Code", "Fira Code", "JetBrains Mono", monospace;
+    --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-surface-950 text-surface-100;
+    min-height: 100dvh;
+  }
+
+  /* Focus ring for keyboard navigation */
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-surface-950 rounded-sm;
+  }
+
+  /* Custom scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-surface-600;
+  }
+
+  /* Range input styling */
+  input[type="range"] {
+    @apply h-1.5 rounded-full cursor-pointer;
+    background: linear-gradient(to right, #0ea5e9 var(--range-progress, 50%), #1e293b var(--range-progress, 50%));
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    @apply w-4 h-4 rounded-full bg-brand-500 border-2 border-surface-950 cursor-grab appearance-none;
+    box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.3);
+  }
+}
+
+/* ─── Component Styles ────────────────────────────────────────────────────── */
+
+@layer components {
+  .btn-primary {
+    @apply px-5 py-2.5 bg-brand-500 hover:bg-brand-400 text-white font-mono font-semibold text-sm rounded-xl transition-all duration-200 shadow-lg shadow-brand-500/25 hover:shadow-brand-400/35 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-5 py-2.5 bg-surface-800 hover:bg-surface-700 text-surface-200 font-mono font-semibold text-sm rounded-xl transition-all duration-200 border border-surface-700 hover:border-surface-600 active:scale-95 disabled:opacity-50;
+  }
+
+  .card {
+    @apply rounded-2xl border border-surface-800 bg-surface-900/60 backdrop-blur-sm;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 bg-surface-800/60 border border-surface-700 rounded-xl text-surface-100 font-mono text-sm placeholder:text-surface-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500/50 transition-all;
+  }
+
+  .label {
+    @apply block text-xs font-mono font-medium text-surface-300 mb-1.5 uppercase tracking-wider;
+  }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6;
+  }
+
+  .section-title {
+    @apply text-2xl font-display font-bold text-surface-50 tracking-tight;
+  }
+
+  /* High contrast mode overrides */
+  .high-contrast {
+    @apply contrast-125 saturate-150;
+  }
+
+  /* Landmark canvas blend mode */
+  .landmark-canvas {
+    mix-blend-mode: screen;
+  }
+}
+
+/* ─── Utilities ───────────────────────────────────────────────────────────── */
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-400 to-accent-400 bg-clip-text text-transparent;
+  }
+
+  .bg-grid {
+    background-image: var(--tw-gradient-stops);
+    background-size: 40px 40px;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .translate-x-4\.5 {
+    transform: translateX(1.125rem);
+  }
+}
+
+/* ─── Animations ──────────────────────────────────────────────────────────── */
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+  animation: shimmer 2s infinite;
+}
